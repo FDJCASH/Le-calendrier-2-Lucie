@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Avent de Lucie ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #591834 0%, #17050e 100%);
+      color: #fff;
+      min-height: 100vh;
+      padding: 25px 15px 55px;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Étoiles scintillantes en arrière-plan */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffd700, transparent),
+        radial-gradient(1.5px 1.5px at 90px 140px, #ffffff, transparent),
+        radial-gradient(2px 2px at 180px 60px, #ffb3c6, transparent),
+        radial-gradient(1.5px 1.5px at 260px 210px, #ffd700, transparent),
+        radial-gradient(2px 2px at 340px 90px, #ffffff, transparent);
+      background-size: 380px 300px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 0.7; }
+    }
+
+    /* Flocons de neige */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+
+    /* En-tête */
+    header {
+      position: relative;
+      z-index: 2;
+      max-width: 450px;
+      margin: 0 auto 22px;
+    }
+    .subtitle-top {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffd700;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.35rem;
+      font-weight: 400;
+      color: #ffd6e0;
+      text-shadow: 0 4px 20px rgba(255, 117, 143, 0.65);
+      margin-bottom: 12px;
+    }
+
+    /* Décompte en direct stylisé */
+    .countdown-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 18px;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    .countdown-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ffccd5;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .timer-box {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      padding: 8px 4px;
+      border: 1px solid rgba(255, 179, 198, 0.2);
+    }
+    .timer-val {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ffd700;
+      line-height: 1.1;
+    }
+    .timer-unit {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: #ffb3c6;
+      letter-spacing: 0.5px;
+    }
+
+    /* Bouton accès rapide surprise du jour */
+    .today-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+      color: #fff;
+      border: 1.5px solid rgba(255, 215, 0, 0.55);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(201, 24, 74, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .today-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 77, 109, 0.6);
+    }
+    .today-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Barre de progression */
+    .progress-wrapper {
+      background: rgba(0, 0, 0, 0.38);
+      border-radius: 14px;
+      padding: 11px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #ffb3c6;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff758f, #ffd700);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    /* Grille des 24 cases */
+    .grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    /* Style d'une case */
+    .day-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 179, 198, 0.25);
+      background-color: #2b0e1c;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      user-select: none;
+    }
+    .day-card:hover { transform: translateY(-3px); }
+    .day-card:active { transform: scale(0.94); }
+
+    /* Fond photo flouté (verrouillé) */
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(11px) brightness(0.4);
+      transform: scale(1.15);
+      z-index: 1;
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Case débloquée */
+    .day-card.unlocked {
+      border-color: rgba(255, 179, 198, 0.85);
+      box-shadow: 0 0 14px rgba(255, 117, 143, 0.35);
+    }
+    .day-card.unlocked .card-bg {
+      filter: blur(0px) brightness(0.75);
+      transform: scale(1);
+    }
+
+    /* Case du jour (halo pulsant) */
+    .day-card.is-today {
+      animation: pulseToday 2s infinite;
+      border: 2px solid #ff758f;
+    }
+    @keyframes pulseToday {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 117, 143, 0.5); }
+      50% { box-shadow: 0 0 24px rgba(255, 215, 0, 0.85); }
+    }
+
+    /* Cases en OR VIP (7, 20, 24) avec reflet animé */
+    .day-card.gold {
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
+    }
+    .day-card.gold::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 240, 150, 0.55), transparent);
+      transform: skewX(-25deg);
+      z-index: 2;
+      animation: shine 3.5s infinite;
+    }
+    @keyframes shine {
+      0%, 60% { left: -100%; }
+      100% { left: 200%; }
+    }
+    .day-card.gold .day-num {
+      color: #ffd700;
+    }
+
+    /* Contenu de la case */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .day-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+    .status-icon {
+      font-size: 1.15rem;
+      margin-top: 4px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+
+    /* --- SECTION ENVELOPPE SECRÈTE DU 24 DÉCEMBRE --- */
+    .secret-letter-section {
+      position: relative;
+      z-index: 2;
+      max-width: 450px;
+      margin: 28px auto 0;
+    }
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      background: linear-gradient(145deg, #6b1d3f 0%, #380c20 100%);
+      border-radius: 18px;
+      border: 2px solid rgba(255, 215, 0, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 215, 0, 0.2);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .envelope-wrapper:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 215, 0, 0.4);
+    }
+    /* Rabat triangulaire de l'enveloppe */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 95px;
+      background: linear-gradient(180deg, #872550 0%, #4d122c 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.4);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+    }
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    /* Sceau de cire doré */
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe66d, #d4a017 70%, #996e00 100%);
+      border: 2px solid #fff3b0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .envelope-wrapper.unlocked-env .wax-seal {
+      animation: sealPulse 1.8s infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .envelope-title {
+      position: relative;
+      z-index: 3;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      color: #ffd700;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .envelope-sub {
+      position: relative;
+      z-index: 3;
+      font-size: 0.78rem;
+      color: #ffccd5;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Modale Lettre Parchemin (Animation ouverture) */
+    .letter-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 2, 7, 0.92);
+      backdrop-filter: blur(9px);
+      z-index: 150;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .parchment-card {
+      position: relative;
+      background: linear-gradient(180deg, #fffdf7 0%, #fcf1d8 100%);
+      color: #4a1525;
+      border: 3px solid #ffd700;
+      border-radius: 22px;
+      max-width: 400px;
+      width: 100%;
+      padding: 30px 24px 24px;
+      text-align: left;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 215, 0, 0.45);
+      animation: unfoldLetter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes unfoldLetter {
+      0% { transform: translateY(80px) scale(0.75); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .parchment-header {
+      text-align: center;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed rgba(201, 24, 74, 0.3);
+      padding-bottom: 12px;
+    }
+    .parchment-header span {
+      display: inline-block;
+      background: #ffd700;
+      color: #4a1525;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+    .parchment-header h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: #9e1239;
+      font-weight: 400;
+    }
+    .parchment-body {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #3d1226;
+      margin-bottom: 20px;
+    }
+    .parchment-body p {
+      margin-bottom: 12px;
+    }
+    .parchment-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      color: #c9184a;
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    /* Fenêtre Pop-up des cases */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 3, 9, 0.88);
+      backdrop-filter: blur(7px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #fff;
+      color: #3d1226;
+      border-radius: 24px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .modal-box.gold-modal {
+      border: 3px solid #ffd700;
+      background: linear-gradient(180deg, #fffef8 0%, #fff3c4 100%);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-badge {
+      display: inline-block;
+      background: #ffe5ec;
+      color: #c9184a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+    }
+    .gold-modal .modal-badge {
+      background: #ffd700;
+      color: #4a1525;
+    }
+    .modal-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+    .modal-box img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 12px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .close-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(201, 24, 74, 0.35);
+    }
+
+    /* Cœurs et confettis flottants */
+    .floating-heart {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 250;
+      animation: floatUp 1.6s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-190px) scale(1.4) rotate(25deg); opacity: 0; }
+    }
+
+    /* Encart astuce iPhone en bas */
+    .iphone-tip {
+      position: relative;
+      z-index: 2;
+      max-width: 450px;
+      margin: 26px auto 0;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 179, 198, 0.3);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #ffe5ec;
+    }
+    .iphone-tip h3 {
+      font-size: 0.95rem;
+      color: #ffb3c6;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .iphone-tip ol {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+    .iphone-tip li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars-bg"></div>
+  <div class="snow-container" id="snow-container"></div>
+
+  <header>
+    <div class="subtitle-top">✨ Édition Spéciale ✨</div>
+    <h1>L'Avent de Lucie</h1>
+
+    <!-- Décompte en direct -->
+    <div class="countdown-card">
+      <div class="countdown-label" id="countdown-title">🎄 Compte à rebours avant le Réveillon</div>
+      <div class="timer-grid">
+        <div class="timer-box">
+          <span class="timer-val" id="t-days">--</span>
+          <span class="timer-unit">Jours</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-val" id="t-hours">--</span>
+          <span class="timer-unit">Heures</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-val" id="t-mins">--</span>
+          <span class="timer-unit">Min</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-val" id="t-secs">--</span>
+          <span class="timer-unit">Sec</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bouton accès rapide -->
+    <button class="today-btn" id="today-btn" onclick="openTodaySurprise()">
+      🎁 Ouvrir ma surprise du jour
+    </button>
+
+    <div class="progress-wrapper">
+      <div class="progress-text">
+        <span>Progression</span>
+        <span id="progress-count">0 / 24 ouverts</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid" id="calendar-grid"></div>
+
+  <!-- Enveloppe secrète du 24 décembre -->
+  <div class="secret-letter-section">
+    <div class="envelope-wrapper" id="envelope-wrapper" onclick="handleEnvelopeClick()">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal" id="wax-seal">🔒</div>
+      <div class="envelope-title">Lettre secrète du 24 décembre</div>
+      <div class="envelope-sub" id="envelope-sub">Verrouillée jusqu'au soir du Réveillon ✨</div>
+    </div>
+  </div>
+
+  <!-- Encart taquin + tuto iPhone -->
+  <div class="iphone-tip">
+    <h3>📱 Petit tuto pour pas perdre la page 😉</h3>
+    <p>Pour retrouver le calendrier facilement tous les matins, je vais te donner une petite technique parce que je sais que tu n'es pas la plus forte en technologie 😂❤️ :</p>
+    <ol>
+      <li>Sur ton iPhone (dans <strong>Safari</strong>), appuie sur le bouton <strong>Partager</strong> tout en bas (le petit carré avec une flèche vers le haut ⬆️).</li>
+      <li>Descends un peu et appuie sur <strong>« Sur l'écran d'accueil »</strong> ➕.</li>
+      <li>Appuie sur <strong>Ajouter</strong> en haut à droite : ça te fera une vraie petite appli sur ton téléphone !</li>
+    </ol>
+  </div>
+
+  <!-- Modale des cases du calendrier -->
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-box" id="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-badge" id="modal-badge">Surprise du jour</div>
+      <h2 id="modal-title">Jour 1</h2>
+      <img id="modal-img" src="" alt="Souvenir">
+      <p id="modal-text" style="font-size: 1rem; line-height: 1.5; color: #4a1525;"></p>
+      <button class="close-btn" onclick="closeModal()">Valider ce souvenir ✅</button>
+    </div>
+  </div>
+
+  <!-- Modale de la Lettre Secrète -->
+  <div class="letter-modal" id="letter-modal" onclick="closeLetterModal()">
+    <div class="parchment-card" onclick="event.stopPropagation()">
+      <div class="parchment-header">
+        <span>✨ 24 Décembre ✨</span>
+        <h2>Pour ma Lucie</h2>
+      </div>
+      <div class="parchment-body">
+        <p>Bonjour Lucie, nous sommes déjà le 24 décembre, c'est passé si vite !</p>
+        <p>J'espère que tu as aimé tous les autres petits cadeaux et chocolats 🍫.</p>
+        <p>Voilà notre deuxième Noël ensemble, c'est beau, et j'espère que ce n'est que le début.</p>
+        <div class="parchment-signature">Je t'aime très fort, ton futur mari. ❤️</div>
+      </div>
+      <button class="close-btn" onclick="closeLetterModal()">Fermer ma lettre ❤️</button>
+    </div>
+  </div>
+
+  <script>
+    const joursData = {
+      1:  { img: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=600&q=80", text: "Plus que 23 jours ma kekette ! C'est parti pour 24 jours de surprises rien que pour toi ❤️", gold: false },
+      2:  { img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600&q=80", text: "Plus que 22 jours Lucie ! Une petite douceur sucrée pour bien démarrer ta journée ✨", gold: false },
+      3:  { img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80", text: "Plus que 21 jours mon amour ! De quoi prendre soin de tes ongles aujourd'hui 💅💕", gold: false },
+      4:  { img: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600&q=80", text: "Plus que 20 jours ma chérie ! De quoi garder tes petits pieds bien au chaud cet hiver 🧦❄️", gold: false },
+      5:  { img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&q=80", text: "Plus que 19 jours ! Une petite surprise t'attend dans la case 5 🎁✨", gold: false },
+      6:  { img: "https://images.unsplash.com/photo-1512474932049-78ac69ede12c?w=600&q=80", text: "Plus que 18 jours mon cœur ! Joyeuse Saint-Nicolas, une douceur très spéciale t'attend dans la case 6... 🍫🤫", gold: false },
+      7:  { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", text: "⭐ 1 AN ET 5 MOIS ENSEMBLE ⭐ Déjà 1 an et 5 mois ma kekette ! Je t'aime très fort, voici un cadeau parfumé pour toi dans la case 7... ❤️✨", gold: true },
+      8:  { img: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=600&q=80", text: "Plus que 16 jours Lucie ! Déjà un tiers du chemin jusqu'à Noël ✨", gold: false },
+      9:  { img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80", text: "Plus que 15 jours mon amour ! Ouvre vite la case 9, un petit mot doux t'y attend ❤️", gold: false },
+      10: { img: "https://images.unsplash.com/photo-1544273677-c433136021d4?w=600&q=80", text: "Plus que 14 jours ma chérie ! Une petite surprise rien que pour toi dans la case 10 🎁✨", gold: false },
+      11: { img: "https://images.unsplash.com/photo-1514996937319-344454492b37?w=600&q=80", text: "Plus que 13 jours ! Regarde vite le petit mot secret caché dans ta case 11... 💌😉", gold: false },
+      12: { img: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&q=80", text: "Plus que 12 jours mon cœur ! On est déjà à la moitié du calendrier 💖", gold: false },
+      13: { img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80", text: "Plus que 11 jours ma Lucie ! De quoi chouchouter tes ongles aujourd'hui 💅✨", gold: false },
+      14: { img: "https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?w=600&q=80", text: "Plus que 10 jours ma kekette ! Une petite pause sucrée pour bien profiter de ta journée 🍫❤️", gold: false },
+      15: { img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80", text: "Plus que 9 jours mon amour ! Prends soin de toi aujourd'hui, un petit mot t'attend dans la case 15 ✨", gold: false },
+      16: { img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80", text: "Plus que 8 dodos avant le réveillon ! Une petite surprise t'attend dans la case 16 🎄", gold: false },
+      17: { img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80", text: "Plus que 7 jours ma chérie ! Un petit souvenir de nous deux t'attend dans la case 17 🥰📸", gold: false },
+      18: { img: "https://images.unsplash.com/photo-1545048702-79362596cdc9?w=600&q=80", text: "Plus que 6 jours mon cœur ! Encore un petit accessoire pour tes ongles ✨🕯️", gold: false },
+      19: { img: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&q=80", text: "Plus que 5 jours ma kekette ! Une belle surprise t'attend dans la case 19... ❤️", gold: false },
+      20: { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", text: "⭐ JOUR SPÉCIAL ⭐ Plus que 4 jours Lucie ! Une autre magnifique surprise parfumée t'attend dans la case 20... ❤️✨", gold: true },
+      21: { img: "https://images.unsplash.com/photo-1516961642265-531546e84af2?w=600&q=80", text: "Plus que 3 jours mon amour ! C'est officiellement l'hiver aujourd'hui ❄️💕", gold: false },
+      22: { img: "https://images.unsplash.com/photo-1543258103-a62bdc069871?w=600&q=80", text: "Plus que 2 jours ma chérie ! Une petite douceur pour patienter jusqu'à Noël 🍫🤫", gold: false },
+      23: { img: "https://images.unsplash.com/photo-1575380591643-b2c92368dc6d?w=600&q=80", text: "Plus qu'un seul dodo ! Ouvre vite la case 23, demain c'est le grand jour ✨🎄", gold: false },
+      24: { img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&q=80", text: "⭐ JOYEUX RÉVEILLON MA KEKETTE ! ⭐ Ouvre la grande case 24... Et n'oublie pas ta lettre secrète juste en bas ! ❤️🎄", gold: true }
+    };
+
+    let openedDays = [];
+
+    try {
+      const saved = localStorage.getItem('lucie_opened_days');
+      if (saved) openedDays = JSON.parse(saved);
+    } catch (e) {}
+
+    function createSnow() {
+      const container = document.getElementById('snow-container');
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.innerText = '❄';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+        flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        flake.style.animationDelay = (Math.random() * 5) + 's';
+        container.appendChild(flake);
+      }
+    }
+
+    function updateLiveCountdown() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      const christmas = new Date(targetYear, 11, 24, 0, 0, 0);
+      const diff = christmas - now;
+
+      const titleEl = document.getElementById('countdown-title');
+      const dEl = document.getElementById('t-days');
+      const hEl = document.getElementById('t-hours');
+      const mEl = document.getElementById('t-mins');
+      const sEl = document.getElementById('t-secs');
+
+      if (diff <= 0 && now.getMonth() === 11 && now.getDate() >= 24) {
+        titleEl.innerText = "🎄 Joyeux Noël ma Lucie ! ✨";
+        dEl.innerText = "00";
+        hEl.innerText = "00";
+        mEl.innerText = "00";
+        sEl.innerText = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      dEl.innerText = String(days).padStart(2, '0');
+      hEl.innerText = String(hours).padStart(2, '0');
+      mEl.innerText = String(mins).padStart(2, '0');
+      sEl.innerText = String(secs).padStart(2, '0');
+    }
+
+    function spawnHearts(count = 18) {
+      const emojis = ['❤️', '✨', '💖', '🎄', '⭐', '💌'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (10 + Math.random() * 80) + 'vw';
+        el.style.top = (35 + Math.random() * 35) + 'vh';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    function getMaxUnlockedDay() {
+      const now = new Date();
+      if (now.getMonth() === 11) {
+        return Math.min(now.getDate(), 24);
+      }
+      if (now.getFullYear() > 2026) {
+        return 24;
+      }
+      return 0;
+    }
+
+    function updateTodayButton() {
+      const maxDay = getMaxUnlockedDay();
+      const btn = document.getElementById('today-btn');
+      if (maxDay === 0) {
+        btn.innerText = "⏳ Ouverture de la case 1 le 1er décembre !";
+      } else {
+        btn.innerText = `🎁 Ouvrir ma surprise du ${maxDay} décembre`;
+      }
+    }
+
+    function updateEnvelopeState() {
+      const maxDay = getMaxUnlockedDay();
+      const env = document.getElementById('envelope-wrapper');
+      const seal = document.getElementById('wax-seal');
+      const sub = document.getElementById('envelope-sub');
+
+      if (maxDay >= 24) {
+        env.classList.add('unlocked-env');
+        seal.innerText = '💌';
+        sub.innerText = 'Appuie sur le sceau doré pour briser la cire ✨';
+      }
+    }
+
+    function handleEnvelopeClick() {
+      const maxDay = getMaxUnlockedDay();
+      if (maxDay < 24) {
+        alert("Patience ma kekette ! Cette lettre est scellée jusqu'au 24 décembre 🔒❤️");
+        return;
+      }
+
+      const env = document.getElementById('envelope-wrapper');
+      env.classList.add('open');
+      spawnHearts(28);
+
+      setTimeout(() => {
+        document.getElementById('letter-modal').style.display = 'flex';
+      }, 450);
+    }
+
+    function closeLetterModal() {
+      document.getElementById('letter-modal').style.display = 'none';
+    }
+
+    function openTodaySurprise() {
+      const maxDay = getMaxUnlockedDay();
+      if (maxDay === 0) {
+        alert("Patience Lucie ! Le calendrier commence mardi 1er décembre 🔒❤️");
+        return;
+      }
+      handleCardClick(maxDay, true);
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+      const maxDay = getMaxUnlockedDay();
+
+      document.getElementById('progress-count').innerText = `${openedDays.length} / 24 ouverts`;
+      document.getElementById('progress-fill').style.width = `${(openedDays.length / 24) * 100}%`;
+
+      for (let day = 1; day <= 24; day++) {
+        const data = joursData[day];
+        const isUnlocked = day <= maxDay;
+        const isToday = day === maxDay;
+        const isChecked = openedDays.includes(day);
+
+        const card = document.createElement('div');
+        card.className = `day-card ${isUnlocked ? 'unlocked' : ''} ${isToday ? 'is-today' : ''} ${data.gold ? 'gold' : ''}`;
+
+        let icon = '🔒';
+        if (isChecked) icon = '✅';
+        else if (isUnlocked) icon = data.gold ? '⭐' : '🎁';
+
+        card.innerHTML = `
+          <div class="card-bg" style="background-image: url('${data.img}')"></div>
+          <div class="card-content">
+            <span class="day-num">${day}</span>
+            <span class="status-icon">${icon}</span>
+          </div>
+        `;
+
+        card.onclick = () => handleCardClick(day, isUnlocked);
+        grid.appendChild(card);
+      }
+    }
+
+    function handleCardClick(day, isUnlocked) {
+      if (!isUnlocked) {
+        alert(`Patience Lucie ! Cette case est verrouillée jusqu'au ${day} décembre 🔒`);
+        return;
+      }
+
+      spawnHearts(18);
+
+      if (!openedDays.includes(day)) {
+        openedDays.push(day);
+        try {
+          localStorage.setItem('lucie_opened_days', JSON.stringify(openedDays));
+        } catch (e) {}
+        renderCalendar();
+      }
+
+      const data = joursData[day];
+      const modalBox = document.getElementById('modal-box');
+      modalBox.className = `modal-box ${data.gold ? 'gold-modal' : ''}`;
+      
+      let titre = `Jour ${day} ✨`;
+      let badge = `Surprise du ${day} décembre`;
+
+      if (day === 7) {
+        titre = `❤️ 1 an et 5 mois ❤️`;
+        badge = `⭐ Date Spéciale ⭐`;
+      } else if (data.gold) {
+        titre = `⭐ Jour ${day} ⭐`;
+        badge = `⭐ Case VIP ⭐`;
+      }
+
+      document.getElementById('modal-badge').innerText = badge;
+      document.getElementById('modal-title').innerText = titre;
+      document.getElementById('modal-img').src = data.img;
+      document.getElementById('modal-text').innerText = data.text;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    createSnow();
+    updateLiveCountdown();
+    setInterval(updateLiveCountdown, 1000);
+    updateTodayButton();
+    updateEnvelopeState();
+    renderCalendar();
+  </script>
+</body>
+</html>
