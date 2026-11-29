@@ -310,7 +310,6 @@
       transform: translateY(-3px);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 215, 0, 0.4);
     }
-    /* Rabat triangulaire de l'enveloppe */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -327,7 +326,6 @@
     .envelope-wrapper.open .envelope-flap {
       transform: rotateX(180deg);
     }
-    /* Sceau de cire doré */
     .wax-seal {
       position: relative;
       z-index: 3;
@@ -368,7 +366,7 @@
       margin-top: 2px;
     }
 
-    /* Modale Lettre Parchemin (Animation ouverture) */
+    /* Modale Lettre Parchemin */
     .letter-modal {
       display: none;
       position: fixed;
@@ -449,12 +447,13 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow-y: auto;
     }
     .modal-box {
       background: #fff;
       color: #3d1226;
       border-radius: 24px;
-      max-width: 380px;
+      max-width: 390px;
       width: 100%;
       padding: 22px;
       text-align: center;
@@ -487,7 +486,7 @@
     }
     .modal-box h2 {
       font-size: 1.35rem;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .modal-box img {
       width: 100%;
@@ -497,6 +496,50 @@
       margin: 12px 0;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
+
+    /* Mise en scène spéciale Vidéo Souvenir (Case 7) */
+    .video-showcase {
+      display: none;
+      position: relative;
+      margin: 14px 0 8px;
+      border-radius: 16px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffd700, #ff4d6d, #ffd700);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.65);
+      animation: videoReveal 0.6s ease-out forwards;
+    }
+    @keyframes videoReveal {
+      from { transform: translateY(15px) scale(0.95); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .video-showcase video {
+      width: 100%;
+      max-height: 270px;
+      border-radius: 13px;
+      display: block;
+      background: #000;
+    }
+    .play-video-btn {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+      color: #4a1525;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+      animation: pulsePlay 1.8s infinite;
+    }
+    @keyframes pulsePlay {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
     .close-btn {
       margin-top: 12px;
       width: 100%;
@@ -631,8 +674,22 @@
     <div class="modal-box" id="modal-box" onclick="event.stopPropagation()">
       <div class="modal-badge" id="modal-badge">Surprise du jour</div>
       <h2 id="modal-title">Jour 1</h2>
+      
+      <!-- Texte affiché en premier quand c'est une vidéo -->
+      <p id="modal-text-top" style="display: none; font-size: 0.98rem; line-height: 1.5; color: #4a1525; margin-top: 8px;"></p>
+
+      <!-- Cadre vidéo doré (Case 7) -->
+      <div class="video-showcase" id="video-showcase">
+        <video id="modal-video" controls loop playsinline></video>
+      </div>
+      <button class="play-video-btn" id="play-video-btn" onclick="triggerVideoPlay()">
+        🎬 Lancer notre vidéo souvenir ❤️
+      </button>
+
+      <!-- Image classique pour les autres jours -->
       <img id="modal-img" src="" alt="Souvenir">
       <p id="modal-text" style="font-size: 1rem; line-height: 1.5; color: #4a1525;"></p>
+      
       <button class="close-btn" onclick="closeModal()">Valider ce souvenir ✅</button>
     </div>
   </div>
@@ -662,7 +719,7 @@
       4:  { img: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600&q=80", text: "Plus que 20 jours ma chérie ! De quoi garder tes petits pieds bien au chaud cet hiver 🧦❄️", gold: false },
       5:  { img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&q=80", text: "Plus que 19 jours ! Une petite surprise t'attend dans la case 5 🎁✨", gold: false },
       6:  { img: "https://images.unsplash.com/photo-1512474932049-78ac69ede12c?w=600&q=80", text: "Plus que 18 jours mon cœur ! Joyeuse Saint-Nicolas, une douceur très spéciale t'attend dans la case 6... 🍫🤫", gold: false },
-      7:  { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", text: "⭐ 1 AN ET 5 MOIS ENSEMBLE ⭐ Déjà 1 an et 5 mois ma kekette ! Je t'aime très fort, voici un cadeau parfumé pour toi dans la case 7... ❤️✨", gold: true },
+      7:  { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", video: "669a70a4c39f37f8fc086cd47a62f5b7.mp4", text: "⭐ 1 AN ET 5 MOIS ENSEMBLE ⭐ Déjà 1 an et 5 mois ma kekette ! Je t'aime très fort, voici une petite vidéo et un cadeau parfumé pour toi dans la case 7... ❤️✨", gold: true },
       8:  { img: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=600&q=80", text: "Plus que 16 jours Lucie ! Déjà un tiers du chemin jusqu'à Noël ✨", gold: false },
       9:  { img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80", text: "Plus que 15 jours mon amour ! Ouvre vite la case 9, un petit mot doux t'y attend ❤️", gold: false },
       10: { img: "https://images.unsplash.com/photo-1544273677-c433136021d4?w=600&q=80", text: "Plus que 14 jours ma chérie ! Une petite surprise rien que pour toi dans la case 10 🎁✨", gold: false },
@@ -830,7 +887,7 @@
 
         let icon = '🔒';
         if (isChecked) icon = '✅';
-        else if (isUnlocked) icon = data.gold ? '⭐' : '🎁';
+        else if (isUnlocked) icon = data.video ? '🎬' : (data.gold ? '⭐' : '🎁');
 
         card.innerHTML = `
           <div class="card-bg" style="background-image: url('${data.img}')"></div>
@@ -845,13 +902,21 @@
       }
     }
 
+    function triggerVideoPlay() {
+      const videoEl = document.getElementById('modal-video');
+      const playBtn = document.getElementById('play-video-btn');
+      spawnHearts(25);
+      videoEl.play();
+      playBtn.style.display = 'none';
+    }
+
     function handleCardClick(day, isUnlocked) {
       if (!isUnlocked) {
         alert(`Patience Lucie ! Cette case est verrouillée jusqu'au ${day} décembre 🔒`);
         return;
       }
 
-      spawnHearts(18);
+      spawnHearts(20);
 
       if (!openedDays.includes(day)) {
         openedDays.push(day);
@@ -870,20 +935,51 @@
 
       if (day === 7) {
         titre = `❤️ 1 an et 5 mois ❤️`;
-        badge = `⭐ Date Spéciale ⭐`;
+        badge = `🎬 Vidéo & Date Spéciale ⭐`;
       } else if (data.gold) {
         titre = `⭐ Jour ${day} ⭐`;
         badge = `⭐ Case VIP ⭐`;
       }
 
+      const imgEl = document.getElementById('modal-img');
+      const textBottomEl = document.getElementById('modal-text');
+      const textTopEl = document.getElementById('modal-text-top');
+      const videoBox = document.getElementById('video-showcase');
+      const videoEl = document.getElementById('modal-video');
+      const playBtn = document.getElementById('play-video-btn');
+
+      if (data.video) {
+        imgEl.style.display = 'none';
+        textBottomEl.style.display = 'none';
+        textTopEl.style.display = 'block';
+        textTopEl.innerText = data.text;
+        videoBox.style.display = 'block';
+        playBtn.style.display = 'block';
+        videoEl.src = data.video;
+        videoEl.play().then(() => {
+          playBtn.style.display = 'none';
+        }).catch(() => {});
+      } else {
+        videoEl.pause();
+        videoEl.src = '';
+        videoBox.style.display = 'none';
+        playBtn.style.display = 'none';
+        textTopEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.src = data.img;
+        textBottomEl.style.display = 'block';
+        textBottomEl.innerText = data.text;
+      }
+
       document.getElementById('modal-badge').innerText = badge;
       document.getElementById('modal-title').innerText = titre;
-      document.getElementById('modal-img').src = data.img;
-      document.getElementById('modal-text').innerText = data.text;
       document.getElementById('modal').style.display = 'flex';
     }
 
     function closeModal() {
+      const videoEl = document.getElementById('modal-video');
+      videoEl.pause();
+      videoEl.currentTime = 0;
       document.getElementById('modal').style.display = 'none';
     }
 
