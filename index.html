@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L'Avent de Lucie ✨</title>
+  <title>L'Avent de Lucie ❤️</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #591834 0%, #17050e 100%);
+      background: radial-gradient(circle at top, #5c102b 0%, #260612 60%, #120208 100%);
       color: #fff;
       min-height: 100vh;
       padding: 25px 15px 55px;
@@ -23,12 +23,12 @@
       position: fixed;
       inset: 0;
       background-image: 
-        radial-gradient(1.5px 1.5px at 20px 30px, #ffd700, transparent),
-        radial-gradient(1.5px 1.5px at 90px 140px, #ffffff, transparent),
-        radial-gradient(2px 2px at 180px 60px, #ffb3c6, transparent),
-        radial-gradient(1.5px 1.5px at 260px 210px, #ffd700, transparent),
-        radial-gradient(2px 2px at 340px 90px, #ffffff, transparent);
-      background-size: 380px 300px;
+        radial-gradient(2px 2px at 20px 30px, #ffd700, transparent),
+        radial-gradient(2px 2px at 80px 120px, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 160px 50px, #ffb3c6, transparent),
+        radial-gradient(2px 2px at 250px 180px, #ffd700, transparent),
+        radial-gradient(2px 2px at 320px 80px, #ffffff, transparent);
+      background-size: 350px 280px;
       opacity: 0.45;
       pointer-events: none;
       z-index: 0;
@@ -48,13 +48,14 @@
     }
     .snowflake {
       position: absolute;
-      top: -10px;
-      color: rgba(255, 255, 255, 0.55);
+      top: -20px;
+      color: rgba(255, 255, 255, 0.75);
       user-select: none;
       animation: fall linear infinite;
     }
     @keyframes fall {
-      to { transform: translateY(105vh); }
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.15; }
     }
 
     /* En-tête */
@@ -77,7 +78,7 @@
       font-size: 3.35rem;
       font-weight: 400;
       color: #ffd6e0;
-      text-shadow: 0 4px 20px rgba(255, 117, 143, 0.65);
+      text-shadow: 0 4px 18px rgba(255, 117, 143, 0.65);
       margin-bottom: 12px;
     }
 
@@ -85,11 +86,11 @@
     .countdown-card {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.35);
+      border: 1px solid rgba(255, 179, 198, 0.35);
       border-radius: 18px;
       padding: 12px 10px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
     .countdown-label {
       font-size: 0.75rem;
@@ -129,28 +130,23 @@
       width: 100%;
       background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
       color: #fff;
-      border: 1.5px solid rgba(255, 215, 0, 0.55);
-      padding: 12px 16px;
+      border: 1.5px solid rgba(255, 215, 0, 0.7);
+      padding: 13px 16px;
       border-radius: 14px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
       margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(201, 24, 74, 0.45);
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .today-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(255, 77, 109, 0.6);
-    }
-    .today-btn:active {
-      transform: scale(0.97);
-    }
+    .today-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 77, 109, 0.65); }
+    .today-btn:active { transform: scale(0.97); }
 
     /* Barre de progression */
     .progress-wrapper {
-      background: rgba(0, 0, 0, 0.38);
+      background: rgba(0, 0, 0, 0.35);
       border-radius: 14px;
       padding: 11px 15px;
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -173,7 +169,7 @@
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #ff758f, #ffd700);
+      background: linear-gradient(90deg, #ff4d6d, #ffd700);
       border-radius: 10px;
       transition: width 0.5s ease;
     }
@@ -200,7 +196,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      border: 1.5px solid rgba(255, 179, 198, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
       background-color: #2b0e1c;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -209,7 +205,6 @@
     .day-card:hover { transform: translateY(-3px); }
     .day-card:active { transform: scale(0.94); }
 
-    /* Fond photo flouté (verrouillé) */
     .card-bg {
       position: absolute;
       inset: 0;
@@ -220,51 +215,42 @@
       z-index: 1;
       transition: filter 0.5s ease, transform 0.5s ease;
     }
-
-    /* Case débloquée */
     .day-card.unlocked {
-      border-color: rgba(255, 179, 198, 0.85);
-      box-shadow: 0 0 14px rgba(255, 117, 143, 0.35);
+      border-color: rgba(255, 179, 198, 0.75);
+      box-shadow: 0 0 12px rgba(255, 117, 143, 0.25);
     }
     .day-card.unlocked .card-bg {
       filter: blur(0px) brightness(0.75);
       transform: scale(1);
     }
-
-    /* Case du jour (halo pulsant) */
     .day-card.is-today {
       animation: pulseToday 2s infinite;
-      border: 2px solid #ff758f;
+      border: 2px solid #ff4d6d;
     }
     @keyframes pulseToday {
-      0%, 100% { box-shadow: 0 0 12px rgba(255, 117, 143, 0.5); }
-      50% { box-shadow: 0 0 24px rgba(255, 215, 0, 0.85); }
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 77, 109, 0.6); }
+      50% { box-shadow: 0 0 24px rgba(255, 77, 109, 1); }
     }
-
-    /* Cases en OR VIP (7, 20, 24) avec reflet animé */
     .day-card.gold {
       border: 2px solid #ffd700;
-      box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.45);
     }
     .day-card.gold::after {
       content: "";
       position: absolute;
       top: 0; left: -100%;
       width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 240, 150, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 240, 150, 0.45), transparent);
       transform: skewX(-25deg);
       z-index: 2;
-      animation: shine 3.5s infinite;
+      animation: shine 4s infinite;
     }
     @keyframes shine {
       0%, 60% { left: -100%; }
       100% { left: 200%; }
     }
-    .day-card.gold .day-num {
-      color: #ffd700;
-    }
+    .day-card.gold .day-num { color: #ffd700; }
 
-    /* Contenu de la case */
     .card-content {
       position: relative;
       z-index: 3;
@@ -283,7 +269,7 @@
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
     }
 
-    /* --- SECTION ENVELOPPE SECRÈTE DU 24 DÉCEMBRE --- */
+    /* Section Enveloppe secrète du 24 décembre */
     .secret-letter-section {
       position: relative;
       z-index: 2;
@@ -306,16 +292,11 @@
       justify-content: center;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .envelope-wrapper:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 215, 0, 0.4);
-    }
+    .envelope-wrapper:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 215, 0, 0.4); }
     .envelope-flap {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 95px;
+      top: 0; left: 0;
+      width: 100%; height: 95px;
       background: linear-gradient(180deg, #872550 0%, #4d122c 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       border-bottom: 2px solid rgba(255, 215, 0, 0.4);
@@ -323,14 +304,11 @@
       transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 2;
     }
-    .envelope-wrapper.open .envelope-flap {
-      transform: rotateX(180deg);
-    }
+    .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); }
     .wax-seal {
       position: relative;
       z-index: 3;
-      width: 58px;
-      height: 58px;
+      width: 58px; height: 58px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffe66d, #d4a017 70%, #996e00 100%);
       border: 2px solid #fff3b0;
@@ -340,11 +318,8 @@
       justify-content: center;
       font-size: 1.5rem;
       margin-bottom: 10px;
-      transition: transform 0.4s ease, opacity 0.4s ease;
     }
-    .envelope-wrapper.unlocked-env .wax-seal {
-      animation: sealPulse 1.8s infinite;
-    }
+    .envelope-wrapper.unlocked-env .wax-seal { animation: sealPulse 1.8s infinite; }
     @keyframes sealPulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.1); }
@@ -425,9 +400,7 @@
       color: #3d1226;
       margin-bottom: 20px;
     }
-    .parchment-body p {
-      margin-bottom: 12px;
-    }
+    .parchment-body p { margin-bottom: 12px; }
     .parchment-signature {
       font-family: 'Great Vibes', cursive;
       font-size: 1.85rem;
@@ -480,14 +453,8 @@
       border-radius: 12px;
       margin-bottom: 6px;
     }
-    .gold-modal .modal-badge {
-      background: #ffd700;
-      color: #4a1525;
-    }
-    .modal-box h2 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
+    .gold-modal .modal-badge { background: #ffd700; color: #4a1525; }
+    .modal-box h2 { font-size: 1.35rem; margin-bottom: 6px; }
     .modal-box img {
       width: 100%;
       height: 225px;
@@ -495,6 +462,223 @@
       border-radius: 14px;
       margin: 12px 0;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Bouton accès au Mini-Shop dans la case 5 */
+    .open-shop-btn {
+      display: none;
+      width: 100%;
+      margin-top: 14px;
+      background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+      color: #4a1525;
+      border: 2px solid #fff3b0;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+      animation: shopBtnPulse 1.8s infinite;
+    }
+    @keyframes shopBtnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* MODALE MINI-SHOP SURPRISE (Case 5) */
+    .shop-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 2, 10, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 160;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .shop-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff0f5 100%);
+      color: #3d1226;
+      border: 3px solid #ffd700;
+      border-radius: 26px;
+      max-width: 430px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 215, 0, 0.45);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .shop-header {
+      background: linear-gradient(135deg, #7a1640 0%, #4a0b25 100%);
+      color: #fff;
+      padding: 18px 18px 14px;
+      text-align: center;
+      border-bottom: 2px solid #ffd700;
+    }
+    .shop-header-tag {
+      display: inline-block;
+      background: #ffd700;
+      color: #4a1525;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+    .shop-header h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.15rem;
+      font-weight: 400;
+      color: #fff3b0;
+      line-height: 1.1;
+    }
+    .shop-header p {
+      font-size: 0.78rem;
+      color: #ffccd5;
+      margin-top: 4px;
+    }
+    .shop-list {
+      padding: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+    .shop-item {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
+      border-radius: 16px;
+      padding: 11px 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .shop-item.full-width {
+      grid-column: span 2;
+    }
+    .shop-item:hover { transform: translateY(-2px); border-color: #ff4d6d; }
+    .shop-item.selected {
+      background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      transform: scale(1.01);
+    }
+    .shop-item-check {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #f472b6;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: transparent;
+    }
+    .shop-item.selected .shop-item-check {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #fff;
+    }
+    .shop-item-icon {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+    .shop-item-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #4a1525;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .shop-item-desc {
+      font-size: 0.72rem;
+      color: #831843;
+      line-height: 1.3;
+    }
+
+    /* Pastilles cliquables pour les types de chocolats */
+    .choco-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .choco-pill {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #881337;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .choco-pill:hover {
+      background: #ffe4e6;
+    }
+    .choco-pill.active-brand {
+      background: #c9184a;
+      border-color: #9e1239;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(201, 24, 74, 0.35);
+    }
+
+    .shop-footer {
+      padding: 12px 16px 16px;
+      background: #fff;
+      border-top: 1px solid #fce7f3;
+    }
+    .shop-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9e1239;
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+    .order-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+      color: #fff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(201, 24, 74, 0.4);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .order-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .shop-close-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #831843;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     /* Mise en scène spéciale Vidéo Souvenir (Case 7) */
@@ -506,15 +690,10 @@
       padding: 4px;
       background: linear-gradient(135deg, #ffd700, #ff4d6d, #ffd700);
       box-shadow: 0 0 22px rgba(255, 215, 0, 0.65);
-      animation: videoReveal 0.6s ease-out forwards;
-    }
-    @keyframes videoReveal {
-      from { transform: translateY(15px) scale(0.95); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
     }
     .video-showcase video {
       width: 100%;
-      max-height: 270px;
+      max-height: 280px;
       border-radius: 13px;
       display: block;
       background: #000;
@@ -533,11 +712,7 @@
       font-size: 0.9rem;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
-      animation: pulsePlay 1.8s infinite;
-    }
-    @keyframes pulsePlay {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      animation: shopBtnPulse 1.8s infinite;
     }
 
     .close-btn {
@@ -554,20 +729,18 @@
       box-shadow: 0 4px 12px rgba(201, 24, 74, 0.35);
     }
 
-    /* Cœurs et confettis flottants */
     .floating-heart {
       position: fixed;
-      font-size: 1.5rem;
+      font-size: 1.65rem;
       pointer-events: none;
       z-index: 250;
-      animation: floatUp 1.6s ease-out forwards;
+      animation: floatUp 1.7s ease-out forwards;
     }
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-190px) scale(1.4) rotate(25deg); opacity: 0; }
+      100% { transform: translateY(-200px) scale(1.5) rotate(25deg); opacity: 0; }
     }
 
-    /* Encart astuce iPhone en bas */
     .iphone-tip {
       position: relative;
       z-index: 2;
@@ -589,13 +762,8 @@
       margin-bottom: 6px;
       text-align: center;
     }
-    .iphone-tip ol {
-      margin-top: 8px;
-      padding-left: 20px;
-    }
-    .iphone-tip li {
-      margin-bottom: 4px;
-    }
+    .iphone-tip ol { margin-top: 8px; padding-left: 20px; }
+    .iphone-tip li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -604,7 +772,7 @@
   <div class="snow-container" id="snow-container"></div>
 
   <header>
-    <div class="subtitle-top">✨ Édition Spéciale ✨</div>
+    <div class="subtitle-top">✨ Édition Limitée ✨</div>
     <h1>L'Avent de Lucie</h1>
 
     <!-- Décompte en direct -->
@@ -675,22 +843,47 @@
       <div class="modal-badge" id="modal-badge">Surprise du jour</div>
       <h2 id="modal-title">Jour 1</h2>
       
-      <!-- Texte affiché en premier quand c'est une vidéo -->
       <p id="modal-text-top" style="display: none; font-size: 0.98rem; line-height: 1.5; color: #4a1525; margin-top: 8px;"></p>
 
-      <!-- Cadre vidéo doré (Case 7) -->
       <div class="video-showcase" id="video-showcase">
-        <video id="modal-video" controls loop playsinline></video>
+        <video id="modal-video" controls loop playsinline preload="auto"></video>
       </div>
       <button class="play-video-btn" id="play-video-btn" onclick="triggerVideoPlay()">
         🎬 Lancer notre vidéo souvenir ❤️
       </button>
 
-      <!-- Image classique pour les autres jours -->
       <img id="modal-img" src="" alt="Souvenir">
       <p id="modal-text" style="font-size: 1rem; line-height: 1.5; color: #4a1525;"></p>
+
+      <!-- Bouton d'ouverture du Mini-Shop (uniquement sur la case 5) -->
+      <button class="open-shop-btn" id="open-shop-btn" onclick="openMiniShop()">
+        🛍️ Ouvrir le Mini-Shop Surprise ✨
+      </button>
       
       <button class="close-btn" onclick="closeModal()">Valider ce souvenir ✅</button>
+    </div>
+  </div>
+
+  <!-- Modale Mini-Shop Surprise (Case 5) -->
+  <div class="shop-modal" id="shop-modal" onclick="closeMiniShop()">
+    <div class="shop-card" onclick="event.stopPropagation()">
+      <div class="shop-header">
+        <span class="shop-header-tag">🛍️ Spécial Samedi 5 Décembre</span>
+        <h2>Le Mini-Shop de Lucie</h2>
+        <p>Choisis <strong>1 seul cadeau</strong> qui te fait plaisir, je le commande pour toi ! ❤️</p>
+      </div>
+
+      <div class="shop-list" id="shop-list"></div>
+
+      <div class="shop-footer">
+        <div class="shop-status" id="shop-status">Sélectionne ton cadeau préféré ci-dessus ✨</div>
+        <button class="order-btn" id="order-btn" onclick="submitGiftOrder()" disabled>
+          🎁 Commander mon cadeau
+        </button>
+        <div>
+          <span class="shop-close-link" onclick="closeMiniShop()">Fermer la boutique</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -712,12 +905,91 @@
   </div>
 
   <script>
+    const FORMSPREE_URL = "https://formspree.io/f/xwlogpvg";
+
+    const shopItems = [
+      {
+        id: "choco",
+        icon: "🍫",
+        title: "Boîte de chocolats",
+        desc: "Choisis ta marque préférée juste en dessous :",
+        hasBrandPills: true,
+        brands: ["Celebrations", "Kinder", "Ferrero Rocher", "Lindt Lindor", "Raffaello", "Milka"]
+      },
+      {
+        id: "huile",
+        icon: "💅",
+        title: "Huile cuticules parfumée",
+        desc: "Stylo pinceau nourrissant pour tes ongles"
+      },
+      {
+        id: "masque",
+        icon: "🧖‍♀️",
+        title: "Masque visage en tissu",
+        desc: "Soin hydratant & éclat soirée cocooning"
+      },
+      {
+        id: "baume",
+        icon: "💋",
+        title: "Baume à lèvres",
+        desc: "Parfumé ou légèrement teinté pour l'hiver"
+      },
+      {
+        id: "chaufferettes",
+        icon: "🔥",
+        title: "Chaufferettes de poche",
+        desc: "En forme de cœur, réutilisables"
+      },
+      {
+        id: "masseur",
+        icon: "💆‍♀️",
+        title: "Masseur de tête en métal",
+        desc: "Détente et frissons garantis"
+      },
+      {
+        id: "chouchous",
+        icon: "🎀",
+        title: "Lot de chouchous en satin",
+        desc: "Tout doux pour les cheveux, effet chic"
+      },
+      {
+        id: "bougie",
+        icon: "🕯️",
+        title: "Bougie parfumée",
+        desc: "Senteur vanille douce ou pain d'épices"
+      },
+      {
+        id: "mousseur",
+        icon: "☕",
+        title: "Mousseur à lait électrique",
+        desc: "Pour des chocolats chauds ultra mousseux"
+      },
+      {
+        id: "miroir",
+        icon: "🪞",
+        title: "Miroir de poche doré",
+        desc: "Compact et élégant pour ton sac à main"
+      },
+      {
+        id: "infuseur",
+        icon: "🍵",
+        title: "Infuseur à thé mignon",
+        desc: "En silicone forme petit chat ou cœur"
+      },
+      {
+        id: "bracelet",
+        icon: "✨",
+        title: "Bracelet fin doré",
+        desc: "Bijou délicat porte-bonheur"
+      }
+    ];
+
     const joursData = {
       1:  { img: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=600&q=80", text: "Plus que 23 jours ma kekette ! C'est parti pour 24 jours de surprises rien que pour toi ❤️", gold: false },
       2:  { img: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600&q=80", text: "Plus que 22 jours Lucie ! Une petite douceur sucrée pour bien démarrer ta journée ✨", gold: false },
       3:  { img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80", text: "Plus que 21 jours mon amour ! De quoi prendre soin de tes ongles aujourd'hui 💅💕", gold: false },
       4:  { img: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600&q=80", text: "Plus que 20 jours ma chérie ! De quoi garder tes petits pieds bien au chaud cet hiver 🧦❄️", gold: false },
-      5:  { img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&q=80", text: "Plus que 19 jours ! Une petite surprise t'attend dans la case 5 🎁✨", gold: false },
+      5:  { img: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&q=80", text: "Plus que 19 jours ma Lucie ! Une petite surprise t'attend dans la case 5… Et en bonus pour ce samedi, je t'ai ouvert ton Mini-Shop personnel juste en dessous ! 🛍️❤️", gold: true, hasShop: true },
       6:  { img: "https://images.unsplash.com/photo-1512474932049-78ac69ede12c?w=600&q=80", text: "Plus que 18 jours mon cœur ! Joyeuse Saint-Nicolas, une douceur très spéciale t'attend dans la case 6... 🍫🤫", gold: false },
       7:  { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", video: "669a70a4c39f37f8fc086cd47a62f5b7.mp4", text: "⭐ 1 AN ET 5 MOIS ENSEMBLE ⭐ Déjà 1 an et 5 mois ma kekette ! Je t'aime très fort, voici une petite vidéo et un cadeau parfumé pour toi dans la case 7... ❤️✨", gold: true },
       8:  { img: "https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=600&q=80", text: "Plus que 16 jours Lucie ! Déjà un tiers du chemin jusqu'à Noël ✨", gold: false },
@@ -740,21 +1012,160 @@
     };
 
     let openedDays = [];
+    let selectedShopItemId = null;
+    let selectedChocoBrand = "Celebrations";
+    let savedOrderLabel = null;
 
     try {
       const saved = localStorage.getItem('lucie_opened_days');
       if (saved) openedDays = JSON.parse(saved);
+      const savedOrder = localStorage.getItem('lucie_shop_order');
+      if (savedOrder) savedOrderLabel = savedOrder;
     } catch (e) {}
+
+    /* Rendu du Mini-Shop avec pastilles cliquables pour les chocolats */
+    function renderMiniShop() {
+      const listEl = document.getElementById('shop-list');
+      listEl.innerHTML = '';
+
+      shopItems.forEach(item => {
+        const card = document.createElement('div');
+        const isSelected = selectedShopItemId === item.id;
+        card.className = `shop-item ${item.hasBrandPills ? 'full-width' : ''} ${isSelected ? 'selected' : ''}`;
+        card.onclick = () => selectShopItem(item.id);
+
+        let brandHtml = '';
+        if (item.hasBrandPills) {
+          const pills = item.brands.map(b => {
+            const isBrandActive = isSelected && selectedChocoBrand === b;
+            return `<button type="button" class="choco-pill ${isBrandActive ? 'active-brand' : ''}" onclick="event.stopPropagation(); selectChocoBrand('${b}')">${b}</button>`;
+          }).join('');
+          brandHtml = `<div class="choco-pills">${pills}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="shop-item-check">✓</div>
+          <div>
+            <div class="shop-item-icon">${item.icon}</div>
+            <div class="shop-item-title">${item.title}</div>
+            <div class="shop-item-desc">${item.desc}</div>
+          </div>
+          ${brandHtml}
+        `;
+        listEl.appendChild(card);
+      });
+
+      updateShopStatus();
+    }
+
+    function selectShopItem(id) {
+      if (savedOrderLabel) return;
+      selectedShopItemId = id;
+      spawnHearts(10);
+      renderMiniShop();
+    }
+
+    function selectChocoBrand(brand) {
+      if (savedOrderLabel) return;
+      selectedShopItemId = "choco";
+      selectedChocoBrand = brand;
+      spawnHearts(12);
+      renderMiniShop();
+    }
+
+    function getChosenGiftText() {
+      if (!selectedShopItemId) return null;
+      const item = shopItems.find(i => i.id === selectedShopItemId);
+      if (!item) return null;
+      if (item.hasBrandPills) {
+        return `${item.title} (${selectedChocoBrand})`;
+      }
+      return item.title;
+    }
+
+    function updateShopStatus() {
+      const statusEl = document.getElementById('shop-status');
+      const orderBtn = document.getElementById('order-btn');
+
+      if (savedOrderLabel) {
+        statusEl.innerText = `✅ Déjà commandé : ${savedOrderLabel} ❤️`;
+        orderBtn.innerText = "Commande envoyée au Père Noël ✅";
+        orderBtn.disabled = true;
+        return;
+      }
+
+      const chosen = getChosenGiftText();
+      if (chosen) {
+        statusEl.innerText = `Ton choix : ${chosen} ✨`;
+        orderBtn.disabled = false;
+      } else {
+        statusEl.innerText = "Sélectionne 1 cadeau ci-dessus ✨";
+        orderBtn.disabled = true;
+      }
+    }
+
+    async function submitGiftOrder() {
+      const chosen = getChosenGiftText();
+      if (!chosen || savedOrderLabel) return;
+
+      const orderBtn = document.getElementById('order-btn');
+      const statusEl = document.getElementById('shop-status');
+      orderBtn.disabled = true;
+      orderBtn.innerText = "Envoi de ta commande en cours... ⏳";
+
+      try {
+        const response = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            Cadeau_choisi: chosen,
+            Calendrier: "L'Avent de Lucie — Case 5 (Mini-Shop)"
+          })
+        });
+
+        if (response.ok) {
+          savedOrderLabel = chosen;
+          try {
+            localStorage.setItem('lucie_shop_order', chosen);
+          } catch (e) {}
+          spawnHearts(32);
+          statusEl.innerText = `🎉 Commande validée : ${chosen} !`;
+          orderBtn.innerText = "Commande envoyée au Père Noël ✅";
+        } else {
+          orderBtn.disabled = false;
+          orderBtn.innerText = "🎁 Commander mon cadeau";
+          statusEl.innerText = "Oups, petit souci réseau, réessaie ! ❤️";
+        }
+      } catch (err) {
+        orderBtn.disabled = false;
+        orderBtn.innerText = "🎁 Commander mon cadeau";
+        statusEl.innerText = "Oups, vérifie ta connexion et réessaie ! ❤️";
+      }
+    }
+
+    function openMiniShop() {
+      closeModal();
+      renderMiniShop();
+      document.getElementById('shop-modal').style.display = 'flex';
+    }
+
+    function closeMiniShop() {
+      document.getElementById('shop-modal').style.display = 'none';
+    }
 
     function createSnow() {
       const container = document.getElementById('snow-container');
-      for (let i = 0; i < 28; i++) {
+      const chars = ['❄️', '❅', '✨', '•'];
+      for (let i = 0; i < 30; i++) {
         const flake = document.createElement('div');
         flake.className = 'snowflake';
-        flake.innerText = '❄';
+        flake.innerText = chars[Math.floor(Math.random() * chars.length)];
         flake.style.left = Math.random() * 100 + 'vw';
-        flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
-        flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        flake.style.fontSize = (Math.random() * 10 + 9) + 'px';
+        flake.style.animationDuration = (Math.random() * 5 + 6) + 's';
         flake.style.animationDelay = (Math.random() * 5) + 's';
         container.appendChild(flake);
       }
@@ -774,10 +1185,7 @@
 
       if (diff <= 0 && now.getMonth() === 11 && now.getDate() >= 24) {
         titleEl.innerText = "🎄 Joyeux Noël ma Lucie ! ✨";
-        dEl.innerText = "00";
-        hEl.innerText = "00";
-        mEl.innerText = "00";
-        sEl.innerText = "00";
+        dEl.innerText = "00"; hEl.innerText = "00"; mEl.innerText = "00"; sEl.innerText = "00";
         return;
       }
 
@@ -792,8 +1200,8 @@
       sEl.innerText = String(secs).padStart(2, '0');
     }
 
-    function spawnHearts(count = 18) {
-      const emojis = ['❤️', '✨', '💖', '🎄', '⭐', '💌'];
+    function spawnHearts(count = 22) {
+      const emojis = ['❤️', '💖', '💕', '✨', '🥰', '💌'];
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'floating-heart';
@@ -801,17 +1209,17 @@
         el.style.left = (10 + Math.random() * 80) + 'vw';
         el.style.top = (35 + Math.random() * 35) + 'vh';
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1600);
+        setTimeout(() => el.remove(), 1700);
       }
     }
 
+    /* MODE PRODUCTION VERROUILLÉ JOUR PAR JOUR POUR GITHUB */
     function getMaxUnlockedDay() {
       const now = new Date();
-      if (now.getMonth() === 11) {
-        return Math.min(now.getDate(), 24);
-      }
-      if (now.getFullYear() > 2026) {
-        return 24;
+      const month = now.getMonth();
+      const day = now.getDate();
+      if (month === 11) {
+        return Math.min(day, 24);
       }
       return 0;
     }
@@ -819,10 +1227,12 @@
     function updateTodayButton() {
       const maxDay = getMaxUnlockedDay();
       const btn = document.getElementById('today-btn');
-      if (maxDay === 0) {
-        btn.innerText = "⏳ Ouverture de la case 1 le 1er décembre !";
-      } else {
+      if (maxDay === 5) {
+        btn.innerText = `🛍️ Ouvrir ma surprise & mon Mini-Shop (5 déc.)`;
+      } else if (maxDay >= 1) {
         btn.innerText = `🎁 Ouvrir ma surprise du ${maxDay} décembre`;
+      } else {
+        btn.innerText = `⏳ Rendez-vous le 1er décembre !`;
       }
     }
 
@@ -842,14 +1252,12 @@
     function handleEnvelopeClick() {
       const maxDay = getMaxUnlockedDay();
       if (maxDay < 24) {
-        alert("Patience ma kekette ! Cette lettre est scellée jusqu'au 24 décembre 🔒❤️");
+        alert("Patience ma Lucie ! Cette lettre est scellée jusqu'au 24 décembre 💌🔒");
         return;
       }
-
       const env = document.getElementById('envelope-wrapper');
       env.classList.add('open');
       spawnHearts(28);
-
       setTimeout(() => {
         document.getElementById('letter-modal').style.display = 'flex';
       }, 450);
@@ -857,12 +1265,13 @@
 
     function closeLetterModal() {
       document.getElementById('letter-modal').style.display = 'none';
+      document.getElementById('envelope-wrapper').classList.remove('open');
     }
 
     function openTodaySurprise() {
       const maxDay = getMaxUnlockedDay();
-      if (maxDay === 0) {
-        alert("Patience Lucie ! Le calendrier commence mardi 1er décembre 🔒❤️");
+      if (maxDay < 1) {
+        alert("Patience ma Lucie, le calendrier commence le 1er décembre ! ❤️");
         return;
       }
       handleCardClick(maxDay, true);
@@ -887,7 +1296,7 @@
 
         let icon = '🔒';
         if (isChecked) icon = '✅';
-        else if (isUnlocked) icon = data.video ? '🎬' : (data.gold ? '⭐' : '🎁');
+        else if (isUnlocked) icon = data.hasShop ? '🛍️' : (data.video ? '🎬' : (data.gold ? '⭐' : '🎁'));
 
         card.innerHTML = `
           <div class="card-bg" style="background-image: url('${data.img}')"></div>
@@ -905,9 +1314,10 @@
     function triggerVideoPlay() {
       const videoEl = document.getElementById('modal-video');
       const playBtn = document.getElementById('play-video-btn');
-      spawnHearts(25);
-      videoEl.play();
-      playBtn.style.display = 'none';
+      spawnHearts(30);
+      videoEl.play().then(() => {
+        playBtn.style.display = 'none';
+      }).catch(() => {});
     }
 
     function handleCardClick(day, isUnlocked) {
@@ -916,7 +1326,7 @@
         return;
       }
 
-      spawnHearts(20);
+      spawnHearts(day === 7 || day === 5 ? 30 : 20);
 
       if (!openedDays.includes(day)) {
         openedDays.push(day);
@@ -933,7 +1343,10 @@
       let titre = `Jour ${day} ✨`;
       let badge = `Surprise du ${day} décembre`;
 
-      if (day === 7) {
+      if (day === 5) {
+        titre = `🛍️ Jour 5 • Mini-Shop ❤️`;
+        badge = `✨ Surprise & Boutique Spéciale ✨`;
+      } else if (day === 7) {
         titre = `❤️ 1 an et 5 mois ❤️`;
         badge = `🎬 Vidéo & Date Spéciale ⭐`;
       } else if (data.gold) {
@@ -947,6 +1360,9 @@
       const videoBox = document.getElementById('video-showcase');
       const videoEl = document.getElementById('modal-video');
       const playBtn = document.getElementById('play-video-btn');
+      const shopBtn = document.getElementById('open-shop-btn');
+
+      shopBtn.style.display = data.hasShop ? 'block' : 'none';
 
       if (data.video) {
         imgEl.style.display = 'none';
@@ -955,13 +1371,15 @@
         textTopEl.innerText = data.text;
         videoBox.style.display = 'block';
         playBtn.style.display = 'block';
-        videoEl.src = data.video;
+        videoEl.innerHTML = `<source src="${data.video}" type="video/mp4">`;
+        videoEl.load();
         videoEl.play().then(() => {
           playBtn.style.display = 'none';
         }).catch(() => {});
       } else {
         videoEl.pause();
-        videoEl.src = '';
+        videoEl.innerHTML = '';
+        videoEl.removeAttribute('src');
         videoBox.style.display = 'none';
         playBtn.style.display = 'none';
         textTopEl.style.display = 'none';
