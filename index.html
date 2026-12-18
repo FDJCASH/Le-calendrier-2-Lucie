@@ -414,20 +414,22 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 3, 9, 0.88);
-      backdrop-filter: blur(7px);
+      background: rgba(15, 3, 9, 0.9);
+      backdrop-filter: blur(8px);
       z-index: 100;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       overflow-y: auto;
     }
     .modal-box {
       background: #fff;
       color: #3d1226;
       border-radius: 24px;
-      max-width: 390px;
+      max-width: 400px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 22px;
       text-align: center;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
@@ -437,6 +439,33 @@
       border: 3px solid #ffd700;
       background: linear-gradient(180deg, #fffef8 0%, #fff3c4 100%);
     }
+    /* Style spécial Lettre d'excuse & d'amour (Case 19) */
+    .modal-box.heart-letter-modal {
+      border: 2.5px solid #ffd700;
+      background: linear-gradient(180deg, #fffdfb 0%, #fff2f6 55%, #fde8ef 100%);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 117, 143, 0.45);
+    }
+    .modal-box.heart-letter-modal h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.25rem;
+      font-weight: 400;
+      color: #9e1239;
+      margin-bottom: 10px;
+    }
+    .letter-text-box {
+      background: rgba(255, 255, 255, 0.88);
+      border-left: 3.5px solid #c9184a;
+      border-radius: 14px;
+      padding: 14px 15px;
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #3d1226;
+      box-shadow: 0 4px 15px rgba(158, 18, 57, 0.08);
+      margin: 10px 0 14px;
+      white-space: pre-line;
+    }
+
     @keyframes popIn {
       from { transform: scale(0.8); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
@@ -681,7 +710,7 @@
       text-decoration: underline;
     }
 
-    /* Mise en scène spéciale Vidéo Souvenir (Case 7) */
+    /* Mise en scène spéciale Vidéo Souvenir (Case 7 & Case 19) */
     .video-showcase {
       display: none;
       position: relative;
@@ -693,7 +722,7 @@
     }
     .video-showcase video {
       width: 100%;
-      max-height: 280px;
+      max-height: 290px;
       border-radius: 13px;
       display: block;
       background: #000;
@@ -849,7 +878,7 @@
         <video id="modal-video" controls loop playsinline preload="auto"></video>
       </div>
       <button class="play-video-btn" id="play-video-btn" onclick="triggerVideoPlay()">
-        🎬 Lancer notre vidéo souvenir ❤️
+        🎬 Lancer notre vidéo ❤️
       </button>
 
       <img id="modal-img" src="" alt="Souvenir">
@@ -1003,7 +1032,13 @@
       16: { img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80", text: "Plus que 8 dodos avant le réveillon ! Une petite surprise t'attend dans la case 16 🎄", gold: false },
       17: { img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80", text: "Plus que 7 jours ma chérie ! Un petit souvenir de nous deux t'attend dans la case 17 🥰📸", gold: false },
       18: { img: "https://images.unsplash.com/photo-1545048702-79362596cdc9?w=600&q=80", text: "Plus que 6 jours mon cœur ! Encore un petit accessoire pour tes ongles ✨🕯️", gold: false },
-      19: { img: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&q=80", text: "Bonjour Lucie, je ne sais pas si tu lis encore mon calendrier, il se ressemble un peu… j'aurais dû trouver d'autres choses, mais ce n'est pas le sujet. Je me suis comporté comme un égoïste. Tu voulais tellement aller au marché de Noël et moi j'ai répondu « je serai fatigué »… De base je voulais juste trouver une autre option, mais j'aurais dû accepter directement. J'ai gâché un moment entre amoureux qui est irremplaçable, et je le regrette (beaucoup, beaucoup). Je m'en suis rendu compte après, j'ai relu plusieurs fois ton petit mot… « habille-toi chaudement »… Ça aurait été tellement bien, je ne sais pas pourquoi j'ai réagi comme ça. J'aimerais tellement me rattraper, te serrer dans mes bras et te donner tout l'amour que tu mérites. Je t'aime très fort. ❤️😞", gold: false },
+      19: {
+        img: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=600&q=80",
+        video: "lv_7697461888036130100_20261218222240.mp4",
+        isHeartLetter: true,
+        text: "Bonjour Lucie,\n\nJe ne sais pas si tu lis encore mon calendrier, il se ressemble un peu… j'aurais dû trouver d'autres choses, mais ce n'est pas le sujet.\n\nJe me suis comporté comme un égoïste. Tu voulais tellement aller au marché de Noël et moi j'ai répondu « je serai fatigué »… De base je voulais juste trouver une autre option, mais j'aurais dû accepter directement.\n\nJ'ai gâché un moment entre amoureux qui est irremplaçable, et je le regrette (beaucoup, beaucoup). Je m'en suis rendu compte après, j'ai relu plusieurs fois ton petit mot… « habille-toi chaudement »… Ça aurait été tellement bien, je ne sais pas pourquoi j'ai réagi comme ça.\n\nJ'aimerais tellement me rattraper, te serrer dans mes bras et te donner tout l'amour que tu mérites.\n\nJe t'aime très fort. ❤️😞",
+        gold: true
+      },
       20: { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80", text: "⭐ JOUR SPÉCIAL ⭐ Plus que 4 jours Lucie ! Une autre magnifique surprise parfumée t'attend dans la case 20... ❤️✨", gold: true },
       21: { img: "https://images.unsplash.com/photo-1516961642265-531546e84af2?w=600&q=80", text: "Plus que 3 jours mon amour ! C'est officiellement l'hiver aujourd'hui ❄️💕", gold: false },
       22: { img: "https://images.unsplash.com/photo-1543258103-a62bdc069871?w=600&q=80", text: "Plus que 2 jours ma chérie ! Une petite douceur pour patienter jusqu'à Noël 🍫🤫", gold: false },
@@ -1229,6 +1264,8 @@
       const btn = document.getElementById('today-btn');
       if (maxDay === 5) {
         btn.innerText = `🛍️ Ouvrir ma surprise & mon Mini-Shop (5 déc.)`;
+      } else if (maxDay === 19) {
+        btn.innerText = `💌 Ouvrir ma lettre du 19 décembre ❤️`;
       } else if (maxDay >= 1) {
         btn.innerText = `🎁 Ouvrir ma surprise du ${maxDay} décembre`;
       } else {
@@ -1296,7 +1333,7 @@
 
         let icon = '🔒';
         if (isChecked) icon = '✅';
-        else if (isUnlocked) icon = data.hasShop ? '🛍️' : (data.video ? '🎬' : (data.gold ? '⭐' : '🎁'));
+        else if (isUnlocked) icon = data.hasShop ? '🛍️' : (data.isHeartLetter ? '💌' : (data.video ? '🎬' : (data.gold ? '⭐' : '🎁')));
 
         card.innerHTML = `
           <div class="card-bg" style="background-image: url('${data.img}')"></div>
@@ -1326,7 +1363,7 @@
         return;
       }
 
-      spawnHearts(day === 7 || day === 5 ? 30 : 20);
+      spawnHearts(day === 7 || day === 5 || day === 19 ? 32 : 20);
 
       if (!openedDays.includes(day)) {
         openedDays.push(day);
@@ -1338,7 +1375,11 @@
 
       const data = joursData[day];
       const modalBox = document.getElementById('modal-box');
-      modalBox.className = `modal-box ${data.gold ? 'gold-modal' : ''}`;
+      if (data.isHeartLetter) {
+        modalBox.className = 'modal-box heart-letter-modal';
+      } else {
+        modalBox.className = `modal-box ${data.gold ? 'gold-modal' : ''}`;
+      }
       
       let titre = `Jour ${day} ✨`;
       let badge = `Surprise du ${day} décembre`;
@@ -1349,6 +1390,9 @@
       } else if (day === 7) {
         titre = `❤️ 1 an et 5 mois ❤️`;
         badge = `🎬 Vidéo & Date Spéciale ⭐`;
+      } else if (day === 19) {
+        titre = `Pour ma Lucie ❤️`;
+        badge = `💌 Mot du cœur & Vidéo • 19 décembre`;
       } else if (data.gold) {
         titre = `⭐ Jour ${day} ⭐`;
         badge = `⭐ Case VIP ⭐`;
@@ -1368,6 +1412,7 @@
         imgEl.style.display = 'none';
         textBottomEl.style.display = 'none';
         textTopEl.style.display = 'block';
+        textTopEl.className = data.isHeartLetter ? 'letter-text-box' : '';
         textTopEl.innerText = data.text;
         videoBox.style.display = 'block';
         playBtn.style.display = 'block';
@@ -1383,6 +1428,7 @@
         videoBox.style.display = 'none';
         playBtn.style.display = 'none';
         textTopEl.style.display = 'none';
+        textTopEl.className = '';
         imgEl.style.display = 'block';
         imgEl.src = data.img;
         textBottomEl.style.display = 'block';
